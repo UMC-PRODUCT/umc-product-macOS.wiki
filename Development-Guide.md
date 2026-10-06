@@ -4,7 +4,7 @@
 
 | 문서 | 원본 |
 |:---|:---|
-| [UMC MacOS App development](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) | [MAKEFILE_GUIDE.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/MAKEFILE_GUIDE.md) |
+| [UMC Desk development](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) | [MAKEFILE_GUIDE.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/MAKEFILE_GUIDE.md) |
 | [App configuration](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) | [README.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/Secrets/README.md) |
 
 ## 공통 규약 참고

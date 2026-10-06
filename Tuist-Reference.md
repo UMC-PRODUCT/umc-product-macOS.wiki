@@ -1,9 +1,9 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/build-and-modules.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/build-and-modules.md)
 
 # Build & Run + Tuist 모듈 구조
 
 > 빌드 명령, Tuist 모듈화 구조, 의존성 방향에 대한 상세 레퍼런스.
-> 핵심 요약은 `CLAUDE.md` 참고.
+> 핵심 요약은 `Agent.MD` 참고.
 
 - 작성자: 제옹(euijjang97)
 

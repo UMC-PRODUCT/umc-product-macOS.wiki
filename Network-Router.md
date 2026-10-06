@@ -1,9 +1,9 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/network-router.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/network-router.md)
 
 # Network Router (Moya)
 
 > API Router 설계 규칙(DTO 캡슐화)에 대한 상세 레퍼런스.
-> 핵심 요약은 `CLAUDE.md` 참고.
+> 핵심 요약은 `Agent.MD` 참고.
 
 API Router는 **엔드포인트 메타데이터(Path / Method / Encoding)만** 책임집니다.
 **파라미터 키 이름과 직렬화 규칙은 Request/Query DTO가 캡슐화**합니다.

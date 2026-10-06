@@ -1,4 +1,4 @@
-**UMC MacOS App**
+**UMC Desk**
 
 - [위키 홈](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki)
 - [개발 시작](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development)

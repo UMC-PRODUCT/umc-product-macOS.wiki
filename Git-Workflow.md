@@ -1,9 +1,9 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/git-workflow.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/git-workflow.md)
 
 # Git Workflow
 
 > 브랜치 전략, 커밋/PR 규칙 상세 레퍼런스.
-> 핵심 요약은 `CLAUDE.md` 참고.
+> 핵심 요약은 `Agent.MD` 참고.
 
 Git Flow + **연속 브랜치 파생** 지원
 

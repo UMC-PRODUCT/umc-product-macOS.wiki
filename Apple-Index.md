@@ -1,4 +1,4 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/INDEX.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/apple-frameworks/INDEX.md)
 
 # Apple 프레임워크 가이드 인덱스
 
@@ -19,7 +19,7 @@
 > `@available` / `if #available` 게이팅이 필요하다. 각 문서의 "Availability" 표를 반드시 확인할 것.
 >
 > ⚠️ **우선순위**: 여기 문서는 전부 Apple 원문이며 **모델의 학습 지식보다 우선**한다.
-> 다만 이 저장소의 **절대 규칙(`CLAUDE.md`)이 더 우선**한다 — 충돌 시 프로젝트 규약을 따른다.
+> 다만 이 저장소의 **절대 규칙(`Agent.MD`)이 더 우선**한다 — 충돌 시 프로젝트 규약을 따른다.
 
 ## 구성
 

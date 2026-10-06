@@ -1,9 +1,9 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/coding-style.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/coding-style.md)
 
 # Swift 코딩 스타일 + 네이밍 규칙
 
 > 코드 스타일, 식별자 네이밍 규칙 상세 레퍼런스.
-> 핵심 요약은 `CLAUDE.md` 참고.
+> 핵심 요약은 `Agent.MD` 참고.
 
 - **들여쓰기**: 4 spaces (탭 금지)
 - **줄 길이**: 최대 99자

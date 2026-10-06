@@ -1,6 +1,6 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/MAKEFILE_GUIDE.md)
 
-# UMC MacOS App development
+# UMC Desk development
 
 Requirements: Xcode with the macOS 26 SDK or later, Swift 6, and mise.
 Tuist is pinned to 4.208.0, matching UMC App.
