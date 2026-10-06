@@ -10,7 +10,7 @@
 
 ## 시작하기
 
-[빌드·실행](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) → [환경 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) → [현재 모듈 구성](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-macOS-Tuist-모듈-구현계획) 순서로 읽으면 개발을 시작할 수 있습니다.
+[빌드·실행](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) → [환경 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) → [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure) 순서로 읽으면 개발을 시작할 수 있습니다.
 
 ## 문서 안내
 

@@ -2,6 +2,20 @@
 
 # UMC Desk development
 
+## 개발 시작
+
+macOS 26 SDK를 포함한 Xcode와 [mise](https://mise.jdx.dev/)가 필요합니다. 아래 명령은 저장소 루트에서 실행합니다.
+
+```sh
+make bootstrap   # 고정된 Tuist 버전 설치
+make install     # 패키지 의존성 설치
+make open        # 프로젝트 생성 후 Xcode 열기
+```
+
+매니페스트 편집은 `make edit`, 전체 명령 확인은 `make help`를 사용합니다. Feature·Core 구성과 네트워크·토큰 처리는 [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure)에서 확인할 수 있습니다.
+
+## 명령과 환경 설정
+
 Requirements: Xcode with the macOS 26 SDK or later, Swift 6, and mise.
 Tuist is pinned to 4.208.0, matching UMC App.
 

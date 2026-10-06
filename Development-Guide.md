@@ -5,6 +5,7 @@
 | 문서 | 원본 |
 |:---|:---|
 | [UMC Desk development](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) | [MAKEFILE_GUIDE.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/MAKEFILE_GUIDE.md) |
+| [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure) | [모듈 구현 계획](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-macOS-Tuist-모듈-구현계획) |
 | [App configuration](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) | [README.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/Secrets/README.md) |
 
 ## 공통 규약 참고
