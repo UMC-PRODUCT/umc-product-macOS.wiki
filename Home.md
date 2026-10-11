@@ -18,6 +18,7 @@
 |:---|:---|
 | [개발 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development-Guide) | 빌드·테스트·환경 설정, 아키텍처·네트워크·코딩·Git 규약 |
 | [기획·설계](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Product-Docs) | PRD, 앱·기능 설계, 구현 계획 |
+| [배포·설치](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | Xcode Cloud·공증 DMG·GitHub Pre-release·설치 사이트 연결 |
 | [서버 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Server-Docs) | 서버 전달용 명세 |
 | [Apple 레퍼런스](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Apple-Reference) | 프레임워크 가이드, 스킬팩과 개별 reference |
 

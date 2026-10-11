@@ -19,3 +19,9 @@
 |:---|:---|
 | [macOS Tuist Modules Implementation Plan](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-macOS-Tuist-%EB%AA%A8%EB%93%88-%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D) | [macOS_Tuist 모듈_구현계획.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/plans/macOS_Tuist%20%EB%AA%A8%EB%93%88_%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D.md) |
 | [문의 Figma 화면 개선 Implementation Plan](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-%EB%AC%B8%EC%9D%98-Figma-%ED%99%94%EB%A9%B4-%EA%B0%9C%EC%84%A0-%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D) | [문의_Figma 화면 개선_구현계획.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/plans/%EB%AC%B8%EC%9D%98_Figma%20%ED%99%94%EB%A9%B4%20%EA%B0%9C%EC%84%A0_%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D.md) |
+
+## 배포 설계
+
+| 문서 | 원본 |
+|:---|:---|
+| [UMC Desk 공증 DMG와 설치 사이트 배포 설계](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | [배포_Xcode Cloud와 공증 DMG 및 설치 사이트_설계.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/5c089f3534e099dc6e9e4e5d58327a1c79158ae0/docs/specs/%EB%B0%B0%ED%8F%AC_Xcode%20Cloud%EC%99%80%20%EA%B3%B5%EC%A6%9D%20DMG%20%EB%B0%8F%20%EC%84%A4%EC%B9%98%20%EC%82%AC%EC%9D%B4%ED%8A%B8_%EC%84%A4%EA%B3%84.md) |
