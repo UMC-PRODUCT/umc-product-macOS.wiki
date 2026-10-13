@@ -1,12 +1,12 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/skills/audit-xcode-security-settings/references/typed-allocators.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/apple-frameworks/skills/audit-xcode-security-settings/references/typed-allocators.md)
 
 # Typed Allocators
 
-> **Apple developer documentation:** [Adopting type-aware memory allocation](doc://com.apple.documentation/documentation/Xcode/adopting-type-aware-memory-allocation).
+> **Apple developer documentation:** [Adopting type-aware memory allocation](https://developer.apple.com/documentation/Xcode/adopting-type-aware-memory-allocation).
 
 Typed allocator support has two complementary pieces that can be enabled separately but are most effective in combination:
 
-1. **Entitlement ([`com.apple.security.hardened-process.hardened-heap`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.hardened-heap))** — adds extra type-isolation buckets to the allocator at runtime, regardless of compiler settings. This provides baseline type isolation.
+1. **Entitlement ([`com.apple.security.hardened-process.hardened-heap`](https://developer.apple.com/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.hardened-heap))** — adds extra type-isolation buckets to the allocator at runtime, regardless of compiler settings. This provides baseline type isolation.
 2. **Build settings (`CLANG_ENABLE_C_TYPED_ALLOCATOR_SUPPORT`, `CLANG_ENABLE_CPLUSPLUS_TYPED_ALLOCATOR_SUPPORT`)** — the compiler communicates type information to the allocator, allowing it to do a better job isolating different types and improving protection against use-after-free vulnerabilities.
 
 Both are enabled by default when you add the Enhanced Security capability (the entitlement as a default-ON sub-option, the build settings as cascaded settings).

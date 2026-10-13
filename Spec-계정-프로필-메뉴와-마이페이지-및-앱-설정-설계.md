@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/specs/%EA%B3%84%EC%A0%95_%ED%94%84%EB%A1%9C%ED%95%84%20%EB%A9%94%EB%89%B4%EC%99%80%20%EB%A7%88%EC%9D%B4%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B0%8F%20%EC%95%B1%20%EC%84%A4%EC%A0%95_%EC%84%A4%EA%B3%84.md)
 
+> **2026-10-13 구현 상태:** 아래 본문은 기획·디자인 기록입니다. 현재 앱의 인증 UI 외 제품 화면은 모듈 골격 단계이며 본문의 권한·API·완료 기준은 구현 결과를 뜻하지 않습니다. 현재 디자인 토큰과 글꼴은 [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference)을 기준으로 확인합니다.
+
 # 프로필 메뉴·마이페이지·앱 설정 설계
 
 작성일: 2026-09-30

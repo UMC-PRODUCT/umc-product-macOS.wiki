@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/server/%EB%AC%B8%EC%9D%98_%EB%AC%B8%EC%9D%98%20%EC%B1%84%EB%84%90_%EC%84%9C%EB%B2%84%EB%AA%85%EC%84%B8.md)
 
+> **2026-10-13 문서 상태:** 문의 채널의 서버 협업 제안 기록입니다. 본문의 요구사항은 현재 서버 지원이나 macOS 기능 구현 완료를 뜻하지 않습니다. 적용 전 실제 서버 계약과 담당자를 다시 확인합니다.
+
 # 문의 채널 서버 명세
 
 작성일: 2026-09-07

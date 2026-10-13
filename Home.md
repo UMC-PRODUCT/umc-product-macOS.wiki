@@ -8,34 +8,35 @@
 
 </div>
 
-## 시작하기
+## 현재 구현 상태
 
-[빌드·실행](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) → [환경 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) → [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure) 순서로 읽으면 개발을 시작할 수 있습니다.
+2026-10-13 소스 기준입니다. macOS 26 · Swift 6 · Tuist 4.208.0을 사용하며 앱과 디렉터리의 기술 식별자는 `UMCDesk`, 앱 버전은 `0.0.1`입니다.
 
-## 문서 안내
+앱은 `AuthView`로 시작합니다. 로그인 방법 선택, 이메일 로그인·회원가입·비밀번호 재설정, 챌린저 코드와 계정·업데이트 상태 화면을 구현했습니다. 현재 인증 화면은 입력과 화면 전환을 확인하는 UI 단계이며 로그인·회원가입 API, 이메일 발송, 실제 업데이트 설치는 연결하지 않았습니다. 자세한 범위는 [인증 UI와 디자인 확인](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Auth-UI)을 참고하세요.
 
-| 분류 | 내용 |
-|:---|:---|
-| [개발 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development-Guide) | 빌드·테스트·환경 설정, 아키텍처·네트워크·코딩·Git 규약 |
-| [기획·설계](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Product-Docs) | PRD, 앱·기능 설계, 구현 계획 |
-| [배포·설치](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | Xcode Cloud·공증 DMG·GitHub Pre-release·설치 사이트 연결 |
-| [서버 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Server-Docs) | 서버 전달용 명세 |
-| [Apple 레퍼런스](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Apple-Reference) | 프레임워크 가이드, 스킬팩과 개별 reference |
+| 구성 | 구현 상태 |
+| --- | --- |
+| 모듈·DI | 7개 Core, 7개 Feature의 Domain·Data·Presentation과 앱 조합 루트 구성 |
+| 네트워크·세션 | Aquila·AquilaMoya·Moya 연결, Keychain 토큰 저장, 갱신·세션 초기화 기반 |
+| 디자인 시스템 | Figma Light·Dark 색상, Pretendard 타이포그래피, 간격·반경, 공통 체크박스 |
+| 개발·프리배포 확인 | 화면 모드, 타이포그래피, 시안 갤러리와 성공·오류 흐름 미리보기 |
+| 배포 | Xcode Cloud 공증 앱을 DMG로 만들어 GitHub Pre-release에 게시하는 자동화 코드 |
+| 제품 기능 | Home·Notice·Activity·Community·Matching·ProjectWorkspace는 모듈 골격 단계 |
 
-## 현재 개발 상태
+배포 코드의 존재와 실제 배포 성공은 구분합니다. 개별 빌드 결과와 다운로드 파일은 [Actions](https://github.com/UMC-PRODUCT/umc-product-macOS/actions)와 [Releases](https://github.com/UMC-PRODUCT/umc-product-macOS/releases)에서 확인하세요.
 
-macOS 26 · Swift 6 · Tuist 4.208.0을 사용합니다. 프로젝트의 기술 식별자와 디렉터리 이름은 `UMCDesk`입니다.
+## 개발 시작과 문서
 
-Tuist 모듈과 의존성 주입, 네트워크·토큰 처리 기반을 구성했습니다. 앱 진입점은 `EmptyView`이며 화면과 디자인 시스템 구현은 디자인 확정 후 진행합니다.
+[개발 시작](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) → [환경 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration) → [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure) 순서로 읽으면 됩니다.
 
-<img src="https://raw.githubusercontent.com/wiki/UMC-PRODUCT/umc-product-macOS/assets/module-map.svg" width="100%" alt="UMC Desk의 Feature·Core·네트워크 모듈 구조">
+| 문서 | 내용 |
+| --- | --- |
+| [개발 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development-Guide) | 빌드·테스트와 개발 규약 |
+| [인증 UI와 디자인 확인](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Auth-UI) | 인증 화면의 구현 범위와 미리보기 |
+| [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference) | 색상·글꼴·간격·체크박스 |
+| [배포·설치](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | 프리배포 브랜치, Cloud 공증과 DMG 게시 |
+| [기획·설계](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Product-Docs) | 제품 방향과 기능별 설계·계획 기록 |
+| [서버 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Server-Docs) | 서버 전달용 제안 명세 |
+| [Apple 레퍼런스](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Apple-Reference) | Apple 프레임워크 가이드와 스킬팩 |
 
-UMC App에서 추출한 `UMCNetworkKit`은 Moya 타깃을 `NetworkClient` actor와 `URLSession`으로 연결하고 토큰 갱신을 처리합니다. Keychain 저장과 세션 초기화 연결은 `CoreNetwork`가 담당합니다.
-
-## 문서 기준
-
-저장소의 Markdown 문서를 주제별 위키 페이지로 정리했습니다. 각 페이지 상단의 원본 링크에서 변경 이력을 확인할 수 있습니다.
-
-공통 규약과 Apple 레퍼런스에는 iOS 템플릿 설명도 포함되어 있습니다. 현재 macOS 환경과 모듈 구성은 빌드·실행 가이드와 모듈 구현 계획을 기준으로 확인하세요.
-
-[소스 저장소](https://github.com/UMC-PRODUCT/umc-product-macOS)
+개발 규약의 기준은 저장소의 [AGENTS.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/AGENTS.md)와 `docs/Codex/`입니다. UI 기준은 [UMC Mac OS Figma](https://www.figma.com/design/kM8a1siXgusAVRRgyUZ15U/UMC-Mac-OS)의 최신 Variables와 화면입니다. 기획 문서에 적힌 기능이나 과거 검증 결과는 현재 구현 완료를 뜻하지 않습니다.

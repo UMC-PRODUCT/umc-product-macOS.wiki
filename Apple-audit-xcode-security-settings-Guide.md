@@ -1,4 +1,4 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/skills/audit-xcode-security-settings/SKILL.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/apple-frameworks/skills/audit-xcode-security-settings/SKILL.md)
 
 ---
 name: audit-xcode-security-settings
@@ -103,9 +103,9 @@ After delivering the briefing, pause via `AskUserQuestion`. If the project has s
 - **Begin audit** — proceed to Phase 2.
 - **Cancel** — exit with "Cancelled — no changes applied."
 
-If the project has **no source control**, tell the user first: *"It is strongly recommended setting up source control before continuing. This skill modifies build settings and entitlements; without something like Git, rollback requires manual undo and you won't have a clean way to review the differences. Xcode has built-in support for [Source control management](doc://com.apple.documentation/documentation/xcode/source-control-management)"* Then ask:
+If the project has **no source control**, tell the user first: *"It is strongly recommended setting up source control before continuing. This skill modifies build settings and entitlements; without something like Git, rollback requires manual undo and you won't have a clean way to review the differences. Xcode has built-in support for [Source control management](https://developer.apple.com/documentation/xcode/source-control-management)"* Then ask:
 
-- **Set up source control first (Recommended)** — exit with "[Set up source control](doc://com.apple.documentation/documentation/xcode/configuring-your-xcode-project-to-use-source-control) and re-run the skill."
+- **Set up source control first (Recommended)** — exit with "[Set up source control](https://developer.apple.com/documentation/xcode/configuring-your-xcode-project-to-use-source-control) and re-run the skill."
 - **Proceed without source control** — proceed to Phase 2; Phase 4 Step 3 will surface the no-source-control reminder again in the plan file.
 - **Cancel** — exit with "Cancelled — no changes applied."
 
@@ -236,14 +236,14 @@ Include only items that apply to the project (see omission rules below). Use thi
 **Project:** <name> · <N> targets · languages: <list>
 **Generated:** <YYYY-MM-DD>
 > ⚠️ **No source control detected.** This skill modifies build settings and entitlements.
-> Without source control (e.g., Git), rollback requires manual undo. Consider [setting up source control](doc://com.apple.documentation/documentation/xcode/configuring-your-xcode-project-to-use-source-control) before picking **Run**.
+> Without source control (e.g., Git), rollback requires manual undo. Consider [setting up source control](https://developer.apple.com/documentation/xcode/configuring-your-xcode-project-to-use-source-control) before picking **Run**.
 Edit the items below — set what steps to perform now, or leave them unchecked to defer them. Questions about any item, or want a more detailed plan? Just ask — I'll answer, and can expand this plan on the points you care about before you decide.
 ## Phases
 - **Enhanced Security** — the project's runtime-protection bundle. Apply to: <target list>. (Group — check the sub-items below.)
-  - [x] **[Enable Enhanced Security](doc://com.apple.documentation/documentation/Xcode/enabling-enhanced-security-for-your-app)** — sets `ENABLE_ENHANCED_SECURITY=YES` at the project level. (Your project doesn't use a project-level xcconfig — I'll walk you through enabling it in Xcode's Build Settings UI yourself, then verify by reading project file.)
-  - [x] **[Update entitlements](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process)** — adds the hardened-process entitlement family per target (Memory Safety, Runtime Protections).
-  - [x] **[Hardware memory tagging](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.checked-allocations)** — adds the soft-mode MTE entitlement on supported platforms (<target list filtered to MTE-supported platforms>).
-- **[Warnings](doc://com.apple.documentation/documentation/Xcode/build-settings-reference)** — additional diagnostics on all C/C++/ObjC targets. (Group — check the sub-items below.)
+  - [x] **[Enable Enhanced Security](https://developer.apple.com/documentation/Xcode/enabling-enhanced-security-for-your-app)** — sets `ENABLE_ENHANCED_SECURITY=YES` at the project level. (Your project doesn't use a project-level xcconfig — I'll walk you through enabling it in Xcode's Build Settings UI yourself, then verify by reading project file.)
+  - [x] **[Update entitlements](https://developer.apple.com/documentation/BundleResources/Entitlements/com.apple.security.hardened-process)** — adds the hardened-process entitlement family per target (Memory Safety, Runtime Protections).
+  - [x] **[Hardware memory tagging](https://developer.apple.com/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.checked-allocations)** — adds the soft-mode MTE entitlement on supported platforms (<target list filtered to MTE-supported platforms>).
+- **[Warnings](https://developer.apple.com/documentation/Xcode/build-settings-reference)** — additional diagnostics on all C/C++/ObjC targets. (Group — check the sub-items below.)
   - [x] **Compiler warnings** — <N> settings promoting security-relevant compiler diagnostics (fire on every build).
   - [x] **Static analyzer warnings** — <N> security checkers (run during Build and analyze).
   - [x] **Clang-tidy warnings** — <N> clang-tidy-integrated checks (run during Build and analyze).

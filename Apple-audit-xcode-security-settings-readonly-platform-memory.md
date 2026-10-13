@@ -1,10 +1,10 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/skills/audit-xcode-security-settings/references/readonly-platform-memory.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/apple-frameworks/skills/audit-xcode-security-settings/references/readonly-platform-memory.md)
 
 # Read-Only Platform Memory
 
 Marks regions of memory used by the platform for internal state (such as the dynamic loader) as read-only, preventing tampering.
 
-> **Apple developer documentation:** entitlement reference for [`com.apple.security.hardened-process.dyld-ro`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.dyld-ro).
+> **Apple developer documentation:** entitlement reference for [`com.apple.security.hardened-process.dyld-ro`](https://developer.apple.com/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.dyld-ro).
 
 ## What It Does
 

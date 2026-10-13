@@ -1,100 +1,80 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/response-dto-decoding.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/response-dto-decoding.md)
 
 # Response DTO Decoding
 
-> 서버가 모든 정수를 String으로 직렬화하는 문제에 대한 디코딩 규칙 상세 레퍼런스.
-> 핵심 요약은 `Agent.MD` 참고.
-
-서버는 **응답으로 내려주는 모든 정수 값을 String 으로 직렬화**합니다.
-JSON Number 가 아닌 String 으로 오므로, Response DTO 가 `Int` 로
-선언된 필드를 그대로 디코딩하면 런타임 `DecodingError.typeMismatch`
-가 발생합니다.
+> 서버 wire 타입은 엔드포인트별 Controller·DTO·직렬화 설정에서 확인한다.
+> 프로젝트 규약은 [AGENTS.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/AGENTS.md)를 따른다.
 
 - 작성자: 제옹(euijjang97)
+- 확인일: 2026-10-13
 
-## 원칙
+## 타입과 디코딩 원칙
 
-1. **Response DTO 의 모든 `Int` 필드는 String 폴백을 보장한다**
-2. **synthesized `Codable` 금지** — `Int` 필드가 있으면 반드시 custom
-   `init(from:)` + `encode(to:)` 를 작성
-3. **`decode(Int.self)` / `decodeIfPresent(Int.self)` 직접 호출 금지** —
-   `decodeIntFlexibleIfPresent` 헬퍼 사용
-4. **폴백 순서**: `Int` → `String("123")` → `Double(123.0)` → throw
-5. **Request DTO (Encodable, 우리가 보내는 쪽) 는 제외** — `Int` 그대로 OK
+서버 응답의 숫자 식별자는 String 형태를 받을 수 있다. 이 계약을 따르는 필드는 Response DTO·
+Domain Model·Repository Protocol까지 String으로 유지하고 연산할 때만 숫자로 바꾼다.
+모든 서버 필드가 같은 wire 타입이라고 추정하지 않는다.
 
-## ❌ 안티패턴
+Response DTO는 custom `init(from:)`와 `encode(to:)`를 작성한다. Request/Encodable DTO는
+이 규칙의 대상이 아니며 서버 요청 계약에 맞게 Int를 사용할 수 있다. 현재 `APIResponse`와
+토큰 갱신의 `TokenResult`에 수동 Codable 구현이 있다. Feature별 응답 DTO는 아직 없다.
+
+공통 헬퍼는 이미 `Core/Foundation/Sources/KeyedDecodingContainer+FlexibleNumber.swift`에
+있다. `import UMCFoundation` 후 사용하며 파일마다 private 헬퍼를 복사하지 않는다.
+
+| 헬퍼 | 동작 |
+|------|------|
+| `decodeFlexibleString(forKey:)` | String → Int → Double 순으로 String 변환, 실패 throw |
+| `decodeFlexibleStringIfPresent(forKey:)` | 누락·null은 nil, 잘못된 값은 throw |
+| `decodeFlexibleStringOrNil(forKey:)` / `OrEmpty` | 실패를 nil / 빈 문자열로 흡수 |
+| `decodeFlexibleStringArray(forKey:)` | `[String]` 또는 `[Int]`, 실패하면 빈 배열 |
+| `decodeFirstNonEmptyString(forKeys:)` | 여러 키에서 공백 제거 후 첫 비어 있지 않은 문자열 |
+| `decodeIntFlexible(forKey:)` / `IfPresent` | Int → String → Double, 잘못된 값은 throw |
+| `decodeDoubleFlexible(forKey:)` / `IfPresent` | Double·Int·숫자 문자열 허용, 잘못된 값은 throw |
+| `decodeBoolFlexibleIfPresent(forKey:)` | Bool·숫자·true/false/1/0 문자열, 해석 불가는 nil |
+
+Double을 String·Int로 바꿀 때 소수점은 0 방향으로 절삭한다. 정수 범위에 들어오지 않는 값은
+오류다. 식별자나 필수 값에는 실패를 숨기는 `OrNil`·`OrEmpty`를 임의로 적용하지 않는다.
+
+## 작성 예시
+
+아래는 String 식별자를 가진 DTO의 구조 예시다. 필드의 실제 계약은 서버에서 확인한다.
 
 ```swift
-struct UserDTO: Codable {
-    let userId: Int           // synthesized Codable — "123" String 응답에서 typeMismatch
-    let name: String
-}
+import Foundation
+import UMCFoundation
 
-// 또는 custom init 안에서 직접 Int decode
-init(from decoder: Decoder) throws {
-    let container = try decoder.container(keyedBy: CodingKeys.self)
-    userId = try container.decodeIfPresent(Int.self, forKey: .userId) ?? 0
-}
-```
-
-## ✅ 권장 패턴
-
-```swift
-struct UserDTO: Codable {
-    let userId: Int
-    let name: String
+struct ItemResponseDTO: Codable {
+    let itemID: String
+    let title: String
 
     private enum CodingKeys: String, CodingKey {
-        case userId, name
+        case itemID = "itemId"
+        case title
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        userId = try container.decodeIntFlexibleIfPresent(forKey: .userId) ?? 0
-        name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
+        itemID = try container.decodeFlexibleString(forKey: .itemID)
+        title = try container.decode(String.self, forKey: .title)
     }
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(userId, forKey: .userId)
-        try container.encode(name, forKey: .name)
-    }
-}
-
-private extension KeyedDecodingContainer {
-    func decodeIntFlexible(forKey key: Key) throws -> Int {
-        if let value = try? decode(Int.self, forKey: key) { return value }
-        if let value = try? decode(String.self, forKey: key),
-           let intValue = Int(value) { return intValue }
-        if let value = try? decode(Double.self, forKey: key) { return Int(value) }
-        throw DecodingError.typeMismatch(
-            Int.self,
-            DecodingError.Context(
-                codingPath: codingPath + [key],
-                debugDescription: "Expected Int/String-number/Double for key '\(key.stringValue)'"
-            )
-        )
-    }
-
-    func decodeIntFlexibleIfPresent(forKey key: Key) throws -> Int? {
-        if (try? decodeNil(forKey: key)) == true { return nil }
-        return try? decodeIntFlexible(forKey: key)
+        try container.encode(itemID, forKey: .itemID)
+        try container.encode(title, forKey: .title)
     }
 }
 ```
 
-## 리뷰 체크리스트
+Int가 필요한 계약상의 숫자 필드도 `decode(Int.self)`를 직접 쓰지 않고
+`decodeIntFlexible`·`decodeIntFlexibleIfPresent`를 사용한다. String·Int·Double의 `IfPresent`
+헬퍼는 누락·null만 nil로 처리하고 잘못된 값은 throw한다. `decodeBoolFlexibleIfPresent`는
+해석할 수 없는 값도 nil로 반환한다.
 
-Response DTO 변경이 포함된 PR 리뷰 시 검증:
+## 리뷰 기준
 
-- [ ] `Int` / `Int?` / `[Int]` / `Int64` 등 정수 타입 필드가 있는가
-- [ ] 정수 필드가 있다면 custom `init(from:)` 이 정의되어 있는가 (synthesized Codable 금지)
-- [ ] `init(from:)` 안에서 `decodeIntFlexibleIfPresent` (또는 동급) 사용 — `decode(Int.self)` 직접 호출 없음
-- [ ] 헬퍼가 파일 내 `private extension KeyedDecodingContainer` 로 정의되어 있는가
-- [ ] **Request/Encodable DTO 는 적용 제외 확인** — 보내는 쪽이라 무관
-
-## 적용 범위
-
-- **신규 Response DTO**: 처음부터 위 패턴 적용
-- **기존 Response DTO**: 별도 마이그레이션 PR 로 진행
-- **공용 헬퍼 통합**: 현재 파일별 중복 정의 — 추후 `Core/Common/Decoding/` 위치로 단일화 예정
+- Response DTO의 custom decode·encode와 CodingKeys를 확인한다.
+- 식별자의 타입이 DTO·Domain·Repository에서 같은지 확인한다.
+- 누락·null·잘못된 타입을 서로 구분하고 서버 계약에 맞게 처리한다.
+- String·JSON Number와 범위 밖 값 등 실제 위험한 입력을 테스트한다.
+- Request DTO 예외와 `APIResponse.unwrap()`·`validateSuccess()` 선택을 확인한다.

@@ -1,86 +1,85 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/92f76f4e80bff1560996a6274969ba85c04b1a75/docs/claude/network-router.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/network-router.md)
 
-# Network Router (Moya)
+# Network Router와 인증 transport
 
-> API Router 설계 규칙(DTO 캡슐화)에 대한 상세 레퍼런스.
-> 핵심 요약은 `Agent.MD` 참고.
-
-API Router는 **엔드포인트 메타데이터(Path / Method / Encoding)만** 책임집니다.
-**파라미터 키 이름과 직렬화 규칙은 Request/Query DTO가 캡슐화**합니다.
-`AppName/Features/*/Data/Router/` 에 동일하게 적용합니다.
+> API 경로·메서드·encoding은 Router, 파라미터 직렬화는 DTO가 맡는다.
+> 프로젝트 규약은 [AGENTS.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/AGENTS.md)를 따른다.
 
 - 작성자: 제옹(euijjang97)
+- 확인일: 2026-10-13
 
-## 원칙
+## 현재 네트워크 구성
 
-1. **Router의 `task` 안에 인라인 딕셔너리 금지**
-   `["key": value, ...]` 형태로 파라미터 키와 값을 Router 안에 직접 작성하지 않습니다. key 문자열이 Router에 흩어지면 스펙 변경 시 모든 case를 뒤져야 합니다.
-2. **Body → `Encodable` DTO + `.requestJSONEncodable(body)`**
-3. **Query → DTO + `toParameters` + `.requestParameters(..., encoding: URLEncoding.queryString)`**
-   Query DTO는 직렬화 책임을 `var toParameters: [String: Any]` computed property로 캡슐화합니다. 네이밍은 `toParameters`로 통일합니다 (`queryItems`는 표준 `[URLQueryItem]`을 연상시켜 오해 소지).
-4. **Path 변수(`{id}`)는 case associated value로 받아 `path`에서만 사용** — 쿼리/바디와 섞지 않습니다.
-5. **단일 path 변수만 받는 case (예: `case getDetail(id: Int)`)는 DTO 불필요** — 파라미터 컬렉션이 생기는 순간 DTO 분리.
+`CoreNetwork`는 Aquila 기반 actor `NetworkClient`와 `MoyaNetworkAdapter`를 제공한다.
+`NetworkTypes.swift`의 `NetworkEnvironment`, `TokenStore`, `TokenPair`, 인증 정책·세션 초기화
+Protocol은 Aquila 별칭이고, `BaseTargetType`·`NetworkAdapterError`는 AquilaMoya 별칭이다.
 
-## ❌ 안티패턴
+`AppDependencies`가 앱 설정의 BASE_URL과 공유 Keychain 저장소로 클라이언트를 만들고 DI에
+등록한다. Feature Data는 이 어댑터를 사용하도록 구성하며 현재 Feature별 Router·Repository
+구현은 없다. `CoreRouting`은 화면 전환용 모듈로 네트워크 Router와 역할이 다르다.
+
+| 구성 | 구현 책임 |
+|------|-----------|
+| `NetworkClient` | Aquila 요청·인증·재시도 위임, 앱 NetworkError 매핑 |
+| `MoyaNetworkAdapter` | Moya Target 요청, 인증 우회 요청, 앱 오류 매핑 |
+| `AuthSystemFactory` | transport와 토큰 갱신 서비스 조립 |
+| `TokenRefreshServiceImpl` | `POST /api/v1/auth/token/renew`, refreshToken Body, APIResponse 해제 |
+| `KeychainTokenStore` | 앱 기본 Keychain에 토큰 저장·삭제 |
+| `SessionResetHandler` | 세션 상태·세션 범위 DI 캐시 초기화 콜백 |
+
+갱신 실패 중 401·403은 `tokenRefreshFailed`로 매핑하고 일시적인 URL 오류는 transient 오류로
+구분한다. 요청·갱신·로그아웃 동작의 범위는 `Core/Network/Tests`에서 검증한다. 이 기반 구현이
+Auth 화면의 실제 로그인·가입 연동 완료를 뜻하지는 않는다.
+
+공통 응답은 `APIResponse<T: Codable>`다. `success`를 `isSuccess`로 매핑하고 code·message·
+result를 읽는다. `unwrap()`은 실패 응답과 필요한 result 누락을 오류로 만들며 `EmptyResult`는
+result 없는 성공을 허용한다. 데이터가 필요 없으면 `validateSuccess()`로 성공 여부만 검사한다.
+
+## Router 작성 규칙
+
+새 엔드포인트는 `Features/{Feature}/Data/Sources/Router/`에 둔다. 계약은
+[서버 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Server-Repository)에 따라 실제 Controller·DTO에서 확인한다.
+
+1. `task`에 파라미터 인라인 딕셔너리를 만들지 않는다.
+2. Body는 Encodable Request DTO와 `.requestJSONEncodable(body)`를 사용한다.
+3. Query는 DTO의 `toParameters`와 `URLEncoding.queryString`으로 직렬화한다.
+4. Path 변수는 case associated value로 받아 path에서만 쓴다. 단일 path 변수만 있으면 DTO는 불필요하다.
+5. DTO 필드명·nullable·배열 encoding·인증 필요 여부는 엔드포인트 계약으로 확인한다.
+
+아래는 구조 예시이며 현재 제공되는 서버 API나 구현 타입이 아니다.
 
 ```swift
-// Router가 파라미터 키 이름까지 알고 있음
-case .getNoticeReadStatusList(_, let cursorId, let filterType, let organizationIds, let status):
-    return .requestParameters(
-        parameters: [
-            "cursorId": cursorId,
-            "filterType": filterType,
-            "organizationIds": organizationIds,
-            "status": status
-        ],
-        encoding: URLEncoding.queryString
-    )
-
-case .addLink(_, let links):
-    return .requestParameters(
-        parameters: ["links": links],
-        encoding: JSONEncoding.default
-    )
-```
-
-## ✅ 권장 패턴
-
-```swift
-// 1. Query/Body DTO 정의
-struct NoticeReadStatusListQuery: Encodable {
-    let cursorId: Int
-    let filterType: String
-    let organizationIds: [Int]
-    let status: String
+struct ItemListQuery {
+    let cursor: String?
 
     var toParameters: [String: Any] {
-        [
-            "cursorId": cursorId,
-            "filterType": filterType,
-            "organizationIds": organizationIds,
-            "status": status
-        ]
+        var parameters: [String: Any] = [:]
+        if let cursor { parameters["cursor"] = cursor }
+        return parameters
     }
 }
 
-struct AddLinkRequestDTO: Encodable {
-    let links: [String]
+struct CreateItemRequestDTO: Encodable {
+    let title: String
 }
 
-// 2. Router는 DTO만 받아 위임
-case .getNoticeReadStatusList(_, let query):
-    return .requestParameters(parameters: query.toParameters, encoding: URLEncoding.queryString)
-
-case .addLink(_, let body):
+// Router의 task switch 안
+case .list(let query):
+    return .requestParameters(
+        parameters: query.toParameters,
+        encoding: URLEncoding.queryString
+    )
+case .create(let body):
     return .requestJSONEncodable(body)
 ```
 
-## DTO 파일 위치
+Request DTO는 `Data/Sources/DTO/Request/`, Response DTO는 `Data/Sources/DTO/Response/`에 둔다.
+Body·Query에서 같은 필드를 중복 직렬화하지 않는다. 기존 Router를 옮기는 작업은 기능 변경과
+구분해 검증하며, 응답 디코딩은 [Response DTO 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Response-Decoding)를 따른다.
 
-- Body: `Features/{Feature}/Data/DTO/Request/{Name}RequestDTO.swift`
-- Query: `Features/{Feature}/Data/DTO/Request/{Name}Query.swift`
+## 설정과 로그
 
-## 적용 범위
-
-- **신규 라우터/엔드포인트**: 처음부터 DTO 분리.
-- **기존 라우터**: 별도 마이그레이션 작업으로 진행 (기능 작업과 분리해 PR을 따로 연다).
+`APIConfig.baseURL()`은 앱 Info.plist의 BASE_URL을 읽는다. 로컬 설정 방법은
+[Secrets 안내](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration)를 참고한다. 값·토큰·개인 키를 문서나 로그에
+복사하지 않는다. `NetworkClient.logger`는 authorizationCode, verificationCode, password류
+민감 필드를 redaction 대상으로 추가한다. 새 인증 필드가 생기면 로그 마스킹 대상도 확인한다.

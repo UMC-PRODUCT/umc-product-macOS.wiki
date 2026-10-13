@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/plans/macOS_Tuist%20%EB%AA%A8%EB%93%88_%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D.md)
 
+> **2026-10-13 후속 상태:** 초기 모듈 구축 기록입니다. 당시 `EmptyView` 진입점은 `AuthView`로 바뀌었고 로컬 UMCNetworkKit 추출 방식은 Aquila·AquilaMoya 의존성으로 대체됐습니다. 아래 체크와 검증 결과는 당시 범위이며 현재 구성은 [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure)를 참고합니다.
+
 # macOS Tuist Modules Implementation Plan
 
 > **For agentic workers:** Use superpowers:executing-plans to implement the tasks inline. The user has authorized implementation of the design presented in this chat.

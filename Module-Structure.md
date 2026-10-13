@@ -1,19 +1,30 @@
+> [Workspace.swift](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/UMCDesk/Workspace.swift) · [Project.swift](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/UMCDesk/Project.swift) · [패키지 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/UMCDesk/Tuist/Package.swift)
+
 # 모듈 구조
 
-UMC Desk는 macOS 26을 대상으로 하는 Tuist 프로젝트입니다. 앱의 기술 식별자와 디렉터리 이름은 `UMCDesk`입니다.
+2026-10-13 소스 기준입니다. `UMCDesk` 앱과 7개 Core, 7개 Feature 프로젝트를 Tuist로 관리합니다. 모든 타깃의 최소 지원 버전은 macOS 26입니다.
 
-<img src="https://raw.githubusercontent.com/wiki/UMC-PRODUCT/umc-product-macOS/assets/module-map.svg" width="100%" alt="UMC Desk의 모듈 구조. Presentation과 Data는 Domain에 의존하고 Data는 CoreNetwork를 통해 UMCNetworkKit을 사용합니다.">
+## 모듈과 의존성
 
-## Feature와 Core
+| 구분 | 구성 |
+| --- | --- |
+| Core | Foundation(`UMCFoundation`), Domain, Network, DI, Routing, DesignSystem, UIComponents |
+| Feature | Auth, Home, Notice, Activity, Community, Matching, ProjectWorkspace |
+| Feature 내부 | 각 Feature의 Domain·Data·Presentation 정적 프레임워크 |
+| 외부 패키지 | Aquila·AquilaMoya·Moya. Aquila revision은 Tuist 패키지 설정에 고정 |
 
-각 Feature는 **Domain · Data · Presentation**으로 나누고 앱의 `AppDependencies`에서 구현체를 주입합니다. Auth, Home, Notice, Activity, Community, Matching, ProjectWorkspace가 각각 독립된 Tuist 프로젝트입니다.
+Presentation과 Data는 Domain에 의존합니다. Data는 CoreNetwork를 사용하고 Presentation은 CoreRouting·CoreDesignSystem·CoreUIComponents를 사용합니다. Domain에서 Data나 네트워크 구현을 참조하지 않습니다.
 
-Foundation, Domain, Network, DI, Routing, DesignSystem, UIComponents는 여러 Feature에서 사용하는 Core 모듈입니다. Presentation과 Data는 Domain에 의존하고 Data는 CoreNetwork를 통해 서버와 통신합니다.
+앱의 [AppDependencies](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/UMCDesk/UMCDesk/Sources/Composition/AppDependencies.swift)가 `DIContainer`, `UserSessionManager`, `KeychainTokenStore`, `NetworkClient`, `MoyaNetworkAdapter`를 구성합니다. 세션 초기화는 사용자 상태와 DI 캐시를 정리하며 앱에서 등록한 네트워크·토큰 저장 인스턴스를 공유합니다.
 
-## 네트워크와 토큰 처리
+## 현재 구현 범위
 
-UMC App에서 추출한 `UMCNetworkKit`은 Moya 타깃을 `NetworkClient` actor와 `URLSession`으로 연결하고 토큰 갱신을 처리합니다. Keychain 저장과 세션 초기화 연결은 `CoreNetwork`가 담당합니다.
+AuthPresentation에는 인증 UI와 폼 상태, 미리보기·테스트가 있습니다. AuthDomain·AuthData와 나머지 Feature는 모듈 골격 단계이며 실제 인증 Repository·UseCase를 아직 연결하지 않았습니다. CoreRouting도 탐색 구현을 위한 경계만 둡니다.
 
-현재는 모듈과 의존성 주입, 네트워크·토큰 처리 기반을 구성한 단계입니다. 앱 진입점은 `EmptyView`이며 화면과 디자인 시스템 구현은 디자인 확정 후 진행합니다.
+CoreDesignSystem은 색상·Pretendard 타이포그래피·간격·반경을, CoreUIComponents는 공통 `UMCCheckboxStyle`을 제공합니다. [인증 UI](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Auth-UI)와 [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference)에서 사용 범위를 확인할 수 있습니다.
 
-[모듈 구현 계획](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-macOS-Tuist-모듈-구현계획) · [개발 시작](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development) · [개발 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Development-Guide)
+## 네트워크와 세션
+
+CoreNetwork의 `NetworkClient` actor는 Aquila를 감싸고 `MoyaNetworkAdapter`는 Moya 타깃을 AquilaMoya로 연결합니다. Keychain 저장, 앱의 토큰 갱신 계약과 오류 변환, 세션 초기화 연결은 CoreNetwork가 담당합니다. `make test-network`로 해당 모듈의 회귀 테스트를 실행합니다.
+
+초기 구현 계획에 등장하는 로컬 `Packages/UMCNetworkKit` 추출 방식은 현재 의존성 구성이 아닙니다. [초기 모듈 계획](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Plan-macOS-Tuist-모듈-구현계획)은 당시 작업 기록으로 보존합니다.

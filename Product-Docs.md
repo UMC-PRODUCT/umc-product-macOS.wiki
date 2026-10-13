@@ -1,5 +1,7 @@
 # 기획·설계
 
+2026-10-13 기준으로 아래 문서는 제품 방향과 설계·계획 기록입니다. 현재 앱에서 구현된 범위는 [위키 홈](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki)과 [인증 UI](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Auth-UI)를 기준으로 확인합니다. Figma 반영이나 계획의 체크 완료는 실제 앱 기능의 구현 완료를 뜻하지 않습니다.
+
 ## 제품·기능 설계
 
 | 문서 | 원본 |
@@ -24,4 +26,4 @@
 
 | 문서 | 원본 |
 |:---|:---|
-| [UMC Desk 공증 DMG와 설치 사이트 배포 설계](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | [배포_Xcode Cloud와 공증 DMG 및 설치 사이트_설계.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/5c089f3534e099dc6e9e4e5d58327a1c79158ae0/docs/specs/%EB%B0%B0%ED%8F%AC_Xcode%20Cloud%EC%99%80%20%EA%B3%B5%EC%A6%9D%20DMG%20%EB%B0%8F%20%EC%84%A4%EC%B9%98%20%EC%82%AC%EC%9D%B4%ED%8A%B8_%EC%84%A4%EA%B3%84.md) |
+| [프리배포와 공증 DMG — 현재 구현 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG) | [배포_Xcode Cloud와 공증 DMG 및 설치 사이트_설계.md](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/specs/%EB%B0%B0%ED%8F%AC_Xcode%20Cloud%EC%99%80%20%EA%B3%B5%EC%A6%9D%20DMG%20%EB%B0%8F%20%EC%84%A4%EC%B9%98%20%EC%82%AC%EC%9D%B4%ED%8A%B8_%EC%84%A4%EA%B3%84.md) |

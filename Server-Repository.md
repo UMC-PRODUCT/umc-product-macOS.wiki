@@ -1,9 +1,17 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/server-repo.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/server-repo.md)
 
 # 서버 레포 참고 가이드
 
 **레포**: [UMC-PRODUCT/umc-product-server](https://github.com/UMC-PRODUCT/umc-product-server)
-Spring Boot + Gradle(Kotlin DSL), 헥사고날(포트-어댑터) 구조.
+Java Spring 서버의 Controller·DTO·Domain 코드를 API 계약의 근거로 확인한다.
+
+- 작성자: 제옹(euijjang97)
+- 확인일: 2026-10-13
+- 확인 기준: 기본 브랜치 `main`, 커밋
+  [`f74b9bbd`](https://github.com/UMC-PRODUCT/umc-product-server/commit/f74b9bbd7f6af65df9d797206482c71d4d27dacf)
+
+아래는 이 커밋에서 확인한 참고 경로다. 기능을 붙일 때 대상 브랜치·최신 Controller·DTO를
+다시 확인한다. 이 macOS 앱은 공통 토큰 갱신 transport가 있으며 Feature API 연결은 후속 작업이다.
 
 > **읽기 전용이다.** 서버 레포에 커밋·PR·이슈를 만들지 않는다.
 > 메인테이너가 명시적으로 지시한 경우만 예외다.
@@ -17,7 +25,7 @@ Spring Boot + Gradle(Kotlin DSL), 헥사고날(포트-어댑터) 구조.
 | 권한 규칙 (누가 무엇을 할 수 있나) | `docs/guides/프로젝트_권한_정책.md`, `authorization/` 패키지 |
 | 에러 코드와 메시지 | `docs/guides/에러_코드_목록.md` (`.json` 은 기계 판독용) |
 | 왜 이렇게 설계했나 | `docs/adr/NNN-*.md` |
-| iOS DTO 와 실제 응답이 어긋남 | 해당 도메인 Controller → `dto/` → Response record 순서로 따라간다 |
+| macOS DTO와 실제 응답이 어긋남 | 해당 도메인 Controller → `dto/` → Response record 순서로 따라간다 |
 
 ## 조회 방법
 
@@ -38,7 +46,7 @@ gh api -X GET search/code -f q='ChallengerPart repo:UMC-PRODUCT/umc-product-serv
 
 ## 도메인 패키지
 
-`src/main/java/com/umc/product/{도메인}/` 아래에 30여 개가 있다. 맥·iOS 앱과 맞닿는 것은 이렇다.
+`src/main/java/com/umc/product/{도메인}/`에서 기능별 패키지를 찾는다. 앱 연동 시 우선 확인할 곳은 다음과 같다.
 
 | 앱 기능 | 서버 패키지 | 비고 |
 |---|---|---|
@@ -54,16 +62,20 @@ gh api -X GET search/code -f q='ChallengerPart repo:UMC-PRODUCT/umc-product-serv
 
 ## 확인된 규약
 
-**경로는 전부 `/api/v1/` 로 시작한다.** iOS 의 `BaseTargetType` 은 `baseURL` 을 호스트 루트로만 두고
-Router 가 전체 path 를 들고 있으므로 서버 경로를 그대로 적으면 된다.
+**아래 확인한 Controller 경로는 `/api/v1/`로 시작한다.** macOS의 `BaseTargetType`은
+AquilaMoya 별칭이며 앱은 BASE_URL로 NetworkEnvironment를 만든다. 새 Router에서 API prefix를
+중복하거나 빠뜨리지 않도록 서버의 전체 path와 baseURL 결합 결과를 확인한다. 토큰 갱신은
+`TokenAuthenticationController`의 `POST /api/v1/auth/token/renew`와 클라이언트 구현을 대조했다.
 
 단수·복수가 섞여 있는 자리가 있다. 프로젝트는 `/api/v1/projects` 인데 매칭 차수는
 `/api/v1/project/matching-rounds` 로 **단수형**이다. 이런 곳은 추측하지 말고 컨트롤러의
 `@RequestMapping` 을 직접 확인한다.
 
-**파트는 기수별이다.** `ChallengerPart` 는 8종(`PLAN`·`DESIGN`·`WEB`·`ANDROID`·`IOS`·`NODEJS`·
-`SPRINGBOOT`·`ADMIN`)이고 JSON 필드명은 `part` 다. 다만 `SubjectAttributes` 가 회원 하나에
-`GisuChallengerInfo` 리스트를 물고 있어서 기수마다 파트가 다를 수 있다. 전역 스칼라로 잡으면 안 된다.
+**파트는 기수별이다.** `ChallengerPart`는 10종이다. 공통 PLAN·DESIGN, 레거시
+WEB·ANDROID·IOS·NODEJS·SPRINGBOOT·ADMIN, 신규 WEB_PRODUCT_ENGINEER·
+MOBILE_PRODUCT_ENGINEER로 구분한다. `SubjectAttributes.GisuChallengerInfo`에 기수·지부·
+part·챌린저가 들어가므로 회원의 파트를 전역 스칼라 하나로 고정하지 않는다. 신규 파트의
+infra 허용 여부도 enum의 `canHaveInfra()`에서 확인한다.
 
 **권한 판정은 클라이언트에서 다시 구현하지 않는다.** 프로젝트 화면은 서버가 화면 분기용으로 열어 둔
 capability API 를 쓴다.
@@ -72,12 +84,15 @@ capability API 를 쓴다.
 GET /api/v1/projects/permissions?ids=1,2,3
 ```
 
-프로젝트 id 를 최대 100개까지 넘기면 프로젝트마다 boolean 묶음이 돌아온다
-(`applicationForm.canCreate`, `application.canDecide`, `partQuota.canEdit`, `member`, `statistics` 등).
-권한이 없어도 에러가 아니라 false 가 온다.
+프로젝트 id를 최대 100개까지 넘기면 `projects` 배열이 돌아온다. 각 can* 필드는 boolean
+자체가 아니라 `{ allowed, reasonCode, reason }` capability 객체다. 예를 들어
+`applicationForm.canCreate.allowed`·`application.canDecide.allowed`·`partQuota.canEdit.allowed`로
+판정한다. 권한이 없으면 이 capability의 allowed가 false이며 이유 코드·메시지를 함께 받을 수 있다.
 
 리소스 단위 권한이 필요한 다른 지점(스레드 방장 기능 등)은
-`GET /api/v1/authorization/resource-permission` 을 쓴다.
+`GET /api/v1/authorization/resource-permission`을 확인한다. 같은 Controller에는
+`POST /api/v1/authorization/resource-permissions/batch`도 있다. query·Body·응답 계약은
+각 DTO를 읽고 결정한다.
 
 ## 하지 않을 것
 
@@ -85,3 +100,12 @@ GET /api/v1/projects/permissions?ids=1,2,3
   Response DTO 에 반영한다 (절대 규칙 #2·#3 과 함께 적용).
 - 서버 레포의 `CLAUDE.md`·`AGENTS.md`·`.agents/` 는 서버팀 규약이다. 이 레포 규약과 섞지 않는다.
 - 서버 코드를 이 레포로 복사해 오지 않는다. 필요한 것은 스펙이지 구현이 아니다.
+
+
+## 이번 확인의 직접 근거
+
+- [ProjectPermissionController](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/project/adapter/in/web/ProjectPermissionController.java): 경로·최대 100개·false capability 정책
+- [ProjectPermissionsResponse](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/project/adapter/in/web/dto/response/ProjectPermissionsResponse.java) / [ProjectPermissionCapabilityInfo](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/project/application/port/in/query/dto/ProjectPermissionCapabilityInfo.java): capability 응답 구조
+- [ChallengerPart](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/common/domain/enums/ChallengerPart.java) / [SubjectAttributes](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/authorization/domain/SubjectAttributes.java): 파트·기수별 상태
+- [TokenAuthenticationController](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/authentication/adapter/in/web/TokenAuthenticationController.java): 토큰 갱신 경로
+- [ProjectMatchingRoundController](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/project/adapter/in/web/ProjectMatchingRoundController.java) / [ResourcePermissionController](https://github.com/UMC-PRODUCT/umc-product-server/blob/f74b9bbd7f6af65df9d797206482c71d4d27dacf/src/main/java/com/umc/product/authorization/adapter/in/web/ResourcePermissionController.java): 매칭·권한 경로

@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/plans/%EB%AC%B8%EC%9D%98_Figma%20%ED%99%94%EB%A9%B4%20%EA%B0%9C%EC%84%A0_%EA%B5%AC%ED%98%84%EA%B3%84%ED%9A%8D.md)
 
+> **2026-10-13 구현 상태:** 문의 Figma 개선 작업의 계획 기록입니다. 디자인 작업 범위와 현재 앱 구현을 구분하며 문의 기능은 앱에 아직 구현하지 않았습니다.
+
 # 문의 Figma 화면 개선 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

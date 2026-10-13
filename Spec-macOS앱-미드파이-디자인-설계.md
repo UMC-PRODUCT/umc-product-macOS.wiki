@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/specs/macOS%EC%95%B1_%EB%AF%B8%EB%93%9C%ED%8C%8C%EC%9D%B4%20%EB%94%94%EC%9E%90%EC%9D%B8_%EC%84%A4%EA%B3%84.md)
 
+> **2026-10-13 구현 상태:** 아래 본문은 기획·디자인 기록입니다. 현재 앱의 인증 UI 외 제품 화면은 모듈 골격 단계이며 본문의 권한·API·완료 기준은 구현 결과를 뜻하지 않습니다. 현재 디자인 토큰과 글꼴은 [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference)을 기준으로 확인합니다.
+
 # UMC macOS 앱 미드파이 디자인 명세
 
 작성일: 2026-09-19
@@ -40,7 +42,7 @@ IA 문서가 화면 사이의 연결을 정했다면 이 문서는 화면 안의
 | 1 | macOS 26 네이티브 | `NavigationSplitView` 3컬럼, 툴바, 시트, 시스템 Alert. 커스텀 창 장식을 만들지 않습니다 |
 | 2 | 창 하나 기준 | 메인 창 1440×960. 검은색 탐색 레일 56 · 목록 320 · 상세는 나머지. 프로젝트 자료 열람은 목록을 접을 수 있고 보조 패널은 320을 기준으로 검토합니다 |
 | 3 | UMC 컬러 시스템 | 바탕과 글자는 Neutral, 주요 행동은 Teal 시맨틱 토큰을 씁니다. Error는 파괴적 동작과 실패에만 사용합니다. 권한 배지의 4색은 화면 밖 주석에만 둡니다 |
-| 4 | 시스템 글꼴 크기 | macOS 텍스트 스타일 크기를 따르고 본문은 13pt입니다. `docs/claude/design-system.md`는 iOS 토큰(Pretendard 17pt, 반경 30, 하단 탭 바)이라 쓰지 않습니다 |
+| 4 | 시스템 글꼴 크기 | macOS 텍스트 스타일 크기를 따르고 본문은 13pt입니다. `docs/Codex/design-system.md`는 iOS 토큰(Pretendard 17pt, 반경 30, 하단 탭 바)이라 쓰지 않습니다 |
 | 5 | 컴포넌트 먼저 | 6장의 공통 컴포넌트를 먼저 만들고 화면은 인스턴스로만 조립합니다 |
 | 6 | 실제 문구 | 설계 문서의 문구를 그대로 씁니다. 설계에 없는 문구는 `초안`으로 표시합니다 |
 

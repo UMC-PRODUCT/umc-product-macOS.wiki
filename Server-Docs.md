@@ -1,5 +1,7 @@
 # 서버 문서
 
+아래 서버 명세는 협업을 위한 제안·요구사항 기록입니다. 서버 제공 여부와 API 계약은 [서버 레포 참고 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Server-Repository)에 따라 실제 서버 코드를 확인합니다. 현재 앱의 인증 화면은 API를 연결하지 않은 UI 단계입니다.
+
 ## 서버 전달용 명세
 
 | 문서 | 원본 |

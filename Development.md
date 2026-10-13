@@ -1,72 +1,60 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/UMCDesk/MAKEFILE_GUIDE.md)
+> [원본 개발 가이드](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/UMCDesk/MAKEFILE_GUIDE.md) · [Makefile](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/UMCDesk/Makefile)
 
-# UMC Desk development
+# 개발 시작
 
-## 개발 시작
+2026-10-13 소스 기준입니다. macOS 26 SDK를 포함한 Xcode, Swift 6, [mise](https://mise.jdx.dev/)가 필요합니다. Tuist는 `UMCDesk/mise.toml`에서 `4.208.0`으로 고정합니다.
 
-macOS 26 SDK를 포함한 Xcode와 [mise](https://mise.jdx.dev/)가 필요합니다. 아래 명령은 저장소 루트에서 실행합니다.
+## 첫 실행
 
-```sh
-make bootstrap   # 고정된 Tuist 버전 설치
-make install     # 패키지 의존성 설치
-make open        # 프로젝트 생성 후 Xcode 열기
-```
-
-매니페스트 편집은 `make edit`, 전체 명령 확인은 `make help`를 사용합니다. Feature·Core 구성과 네트워크·토큰 처리는 [모듈 구조](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Module-Structure)에서 확인할 수 있습니다.
-
-## 명령과 환경 설정
-
-Requirements: Xcode with the macOS 26 SDK or later, Swift 6, and mise.
-Tuist is pinned to 4.208.0, matching UMC App.
-
-Commands work from the repository root or from `UMCDesk/`. The root Makefile delegates to `UMCDesk/Makefile`, preserving variable overrides.
+저장소 루트에서 실행합니다. 루트 Makefile은 `UMCDesk/Makefile`로 명령과 변수 값을 전달합니다.
 
 ```sh
-cd UMCDesk
 make bootstrap
 make install
 make generate
-make edit
-```
-
-`make edit` opens the Tuist manifest editor for the app, all seven Core projects, all seven Feature projects, and ProjectDescriptionHelpers. The shared package manifest is available in the generated app workspace; open `../Packages/UMCNetworkKit/Package.swift` separately to edit its SwiftPM configuration. Changes to generated Xcode projects should instead be made in these manifests.
-
-```sh
-make help
-make doctor
-make build
-make pick
-make build CONFIGURATION=Release
-make test
-make test-pick
-make test SCHEME=CoreDI
-make test-network
-make graph
 make open
-make generate-open
-make cache-warm
 ```
 
-Feature projects create Domain, Data and Presentation static frameworks. Core projects create a single static framework. All destinations are macOS 26. The app owns dependency registration. No navigation or service screens are implemented.
+`make open`은 워크스페이스가 없으면 생성한 뒤 엽니다. 의존성 설치는 `make install`로 실행합니다. API를 연결하기 전에는 [환경 설정](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Configuration)을 확인하세요. 커밋된 `.invalid` 기본 주소로 비밀 설정 없이 생성·빌드할 수 있습니다.
 
-Configure the API environment in `Secrets/Secrets.xcconfig` using the template before connecting to the server. A clean checkout can generate and build with the committed `.invalid` placeholder. The app entry contains only `EmptyView` for build validation. Feature Presentation, CoreRouting, CoreDesignSystem and CoreUIComponents contain module boundaries only; screen code, design tokens, layout and navigation await approved design inputs.
+앱을 실행하면 인증 UI가 열립니다. 인증 API 연결 상태와 확인 방법은 [인증 UI와 디자인 확인](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Auth-UI)을 참고하세요.
 
-`Packages/UMCNetworkKit` contains the transport and token refresh code extracted from UMC App, together with its unit tests. It has no dependency on app bundles, UserDefaults or SwiftUI. Keychain storage remains in CoreNetwork. The remote shared repository is empty; publishing the package and switching both apps to the same pinned release is follow-up work.
+## 자주 쓰는 명령
 
-`make edit-project` creates a permanent, non-blocking Tuist edit project for automated inspection. Generated project files and build artifacts are ignored.
+| 명령 | 용도 |
+| --- | --- |
+| `make help` · `make doctor` | 명령 목록과 개발 환경 확인 |
+| `make edit` · `make edit-project` | Tuist 매니페스트 편집·영구 편집 프로젝트 생성 |
+| `make build` | Debug 앱 빌드 |
+| `make build CONFIGURATION=Release` | Release 앱 빌드 |
+| `make test` | UMCDesk 워크스페이스 테스트 |
+| `make test SCHEME=AuthPresentation` | 인증 화면·폼 테스트 |
+| `make test SCHEME=CoreDesignSystem` | 색상·타이포그래피 테스트 |
+| `make test-network` | CoreNetwork의 Aquila 연동·토큰 테스트 |
+| `make pick` · `make test-pick` | 스킴을 골라 빌드·테스트 |
+| `make graph` | 모듈 그래프 생성. Graphviz 필요 |
+| `make dmg-test` · `make dmg-release` | 로컬 내부 테스트 DMG·공증 DMG 생성 |
 
-Verified locally: package installation, workspace generation, permanent manifest editing, clean-source generation, unsigned Debug/Release builds, 37 shared-package tests and 6 app/DI tests. Use `CODE_SIGNING_ALLOWED=NO` for unsigned local checks.
+서명 없이 확인하려면 빌드·테스트에 `CODE_SIGNING_ALLOWED=NO`를 전달합니다. `AuthPresentation` 테스트는 기본 `UMCDesk` 워크스페이스 테스트 목록과 별도로 실행합니다. 생성된 Xcode 프로젝트 설정은 Tuist 매니페스트에 반영해야 유지됩니다.
 
-The command names and grouped help follow UMC App. `pick` and `test-pick` select a scheme with fzf when installed and numbered input otherwise. Use a scheme with a test target, such as `UMCDesk` or `CoreDI`, for tests. `graph` writes `graph.png` and needs Graphviz (`brew install graphviz`).
-
-Deployment branches such as `release/7` and `testFlight/8` export their trailing number as `TUIST_BUILD_NUMBER`. `CI_BRANCH` supports CI checkouts; an explicit `TUIST_BUILD_NUMBER` overrides automatic parsing. The new macOS app accepts build numbers starting at 1.
+프리배포 표시 기능은 프로젝트 생성 시 결정됩니다.
 
 ```sh
-make clean      # Remove generated projects and resolved Tuist artifacts
-make clean-dd   # Remove local Xcode build data
-make reset      # Run both cleanup commands
-make install    # Restore dependencies after clean/reset
-make generate
+make generate TUIST_PRERELEASE=1
+make build CONFIGURATION=Release CODE_SIGNING_ALLOWED=NO
 ```
 
-Cleanup operates inside `UMCDesk/` and preserves module sources and secret configuration. `test-network` runs the extracted UMCNetworkKit tests.
+일반 Release 상태로 돌아갈 때는 `make generate TUIST_PRERELEASE=0`을 다시 실행합니다. 배포 브랜치의 버전·빌드 번호 규칙과 Cloud 실행은 [배포·설치](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Distribution-Xcode-Cloud-DMG)를 참고하세요.
+
+## CI와 정리
+
+[Tuist CI](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/develop/.github/workflows/tuist-ci.yml)는 `main`·`develop`의 push·PR에서 자동화 스크립트 테스트, 의존성 설치·생성, CoreNetwork·앱 테스트와 Release 빌드를 실행합니다. `TUIST_PRERELEASE=1`로 다시 생성해 CoreDesignSystem의 Release 테스트와 앱 빌드도 확인합니다.
+
+```sh
+node --test tools/tests/*.test.mjs
+python3 -m unittest discover -s tools/tests -v
+```
+
+위 명령은 저장소 루트에서 실행합니다. 실제 macOS DMG 생성 검사까지 포함하려면 `make test-dmg`를 사용합니다.
+
+`make clean`은 Tuist 생성물, `make clean-dd`는 로컬 빌드 데이터, `make reset`은 둘 다 정리합니다. 초기화 후에는 `make install`과 `make generate`를 다시 실행합니다. 원본 모듈과 비밀 설정 파일은 정리 대상에서 제외합니다.

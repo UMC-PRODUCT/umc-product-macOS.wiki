@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/specs/%EB%82%98%EB%A7%8C%EC%9D%98%20%EA%B3%B5%EA%B0%84_%ED%99%88%EA%B3%BC%20%EC%84%B8%20%EA%B0%80%EC%A7%80%20%EB%AF%B8%EB%8B%88%EA%B2%8C%EC%9E%84_PRD.md)
 
+> **2026-10-13 구현 상태:** 아래 본문은 기획·디자인 기록입니다. 현재 앱의 인증 UI 외 제품 화면은 모듈 골격 단계이며 본문의 권한·API·완료 기준은 구현 결과를 뜻하지 않습니다. 현재 디자인 토큰과 글꼴은 [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference)을 기준으로 확인합니다.
+
 # 나만의 공간 — 홈과 세 가지 미니게임
 
 작성일: 2026-09-30

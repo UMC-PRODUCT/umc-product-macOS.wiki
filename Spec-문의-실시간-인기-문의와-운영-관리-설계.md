@@ -1,5 +1,7 @@
 > [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/specs/%EB%AC%B8%EC%9D%98_%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%9D%B8%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EC%99%80%20%EC%9A%B4%EC%98%81%20%EA%B4%80%EB%A6%AC_%EC%84%A4%EA%B3%84.md)
 
+> **2026-10-13 구현 상태:** 아래 본문은 기획·디자인 기록입니다. 현재 앱의 인증 UI 외 제품 화면은 모듈 골격 단계이며 본문의 권한·API·완료 기준은 구현 결과를 뜻하지 않습니다. 현재 디자인 토큰과 글꼴은 [디자인 시스템](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Design-System-Reference)을 기준으로 확인합니다.
+
 # 실시간 인기 문의와 운영 관리 설계
 
 작성일: 2026-09-30

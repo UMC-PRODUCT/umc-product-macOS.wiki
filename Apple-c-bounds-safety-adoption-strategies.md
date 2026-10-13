@@ -1,4 +1,4 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/skills/c-bounds-safety/references/adoption-strategies.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/apple-frameworks/skills/c-bounds-safety/references/adoption-strategies.md)
 
 # Adoption Strategies for `-fbounds-safety`
 
@@ -201,7 +201,7 @@ For each `__unsafe_indexable` decision on a public-API parameter or return:
      <verbatim signature>
    - Reason for __unsafe_indexable: <one line — e.g. "length-prefixed buffer; bound is buf[0]">
 
-   See [Safe Wrappers for Public APIs](common-patterns-and-pitfalls.md#safe-wrappers-for-public-apis) for the recipe.
+   See [Safe Wrappers for Public APIs](https://github.com/UMC-PRODUCT/umc-product-macOS/wiki/Apple-c-bounds-safety-common-patterns-and-pitfalls#safe-wrappers-for-public-apis) for the recipe.
    ```
 
    (The "do not commit between per-item tasks" instruction lives in §5's framing in full adoption and in §3's framing in header-only, not in each per-item description.)

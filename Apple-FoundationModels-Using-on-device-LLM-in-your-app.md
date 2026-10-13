@@ -1,4 +1,4 @@
-> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/9716b11adb48c8dd9bf4f46f1eb39e5001d10961/docs/claude/apple-frameworks/FoundationModels-Using-on-device-LLM-in-your-app.md)
+> [원본 문서](https://github.com/UMC-PRODUCT/umc-product-macOS/blob/dd2bf658235eab89cbe6636f2caad5d88d372d7b/docs/Codex/apple-frameworks/FoundationModels-Using-on-device-LLM-in-your-app.md)
 
 # Foundation Models: Using Apple's On-Device LLM in Your Apps
 
